@@ -1,0 +1,9 @@
+{
+  "name": "differentialEquations",
+  "family": "latex",
+  "title": "Elementary Differential Equations",
+  "author": "William F. Trench",
+  "license": "CC BY-NC-SA 3.0",
+  "siteUrl": "https://quadriviumpress.com/differentialEquations/",
+  "repositoryUrl": "https://github.com/QuadriviumPress/differentialEquations"
+}

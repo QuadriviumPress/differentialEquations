@@ -26,6 +26,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { glob } from 'glob';
 import * as cheerio from 'cheerio';
+import { book } from '@quadriviumpress/eleventy-tools/book.js';
 import { parseBook } from '../lib/parse/book.js';
 import { parseAnswers } from '../lib/parse/answers.js';
 import { buildModel } from '../lib/model/numbering.js';
@@ -33,7 +34,7 @@ import { figuresSrcDir } from '../lib/paths.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const siteDir = path.join(root, '_site');
-const PREFIX = process.env.VERCEL ? '' : '/differentialEquations';
+const PREFIX = book.pathPrefix.replace(/\/+$/, '');
 const CI = !!process.env.CI;
 
 /**

@@ -1,20 +1,41 @@
 {
   "files": {
     ".bindery/README.md": "cc8b75ff77c49f4fe81913f8a1ff455c535a6f51fa7281b816fa62fb66f5665e",
+    ".bindery/book.json": "748de2a0f18eb592f4d646683bafb368344f524e8a505330312f698f51372217",
     ".bindery/check.mjs": "b13522686632fe653f6bd7955375925183cd81a3b3965d34b1a99f44aff4e1a7",
     ".bindery/clean.mjs": "e57db70e18de579b8a7eaad261e0f2fc145ef64020fb7d626739cb9d6e0de6d2",
-    ".bindery/eleventy-reader.tgz": "22a775e6ff26be56cc875f0f07dd8d96a0370f6e9fcad949bd362455fb06dab5",
-    ".bindery/eleventy-tools.tgz": "e930a513c7083048e4c6654d5b642d3a118ed5454a4c9d285f6e33acae0b4973",
+    ".bindery/eleventy-reader.tgz": "2d6497e93ac6caf601f6ff198d8c0604de37aa31e85d111fbdc31ad0ab88ad67",
+    ".bindery/eleventy-tools.tgz": "aa8396b224805a6bca0ef27b83d8d33b0e9799a4b07e56e63b5b8c0d7d600237",
+    ".eleventyignore": "f67d63d17e68634ea8d082eccb7f0fa693e0b4472bcb6832b788ba56dec2ddf8",
     ".github/actions/eleventy-setup/action.yml": "5344f3235dcc2dd04fff7713278cb1a9d2e09038e1dd630ce66e9837574f31f6",
-    ".github/workflows/ci.yml": "a46b08acee51c6f23d00f2b75a1d7fcb9e0974acb465975e812f5f991ae7e94d",
-    ".github/workflows/deploy.yml": "daf58db02e59293545e88e9910bc9e8fdbf69b67b1cfcb63d5b8aae493711757",
-    "scripts/verify-site.mjs": "5e1163a357588b24a97aee4fdeb3c6d89a6219a6cf4b32b53fb59a66e66e03a6"
+    ".github/dependabot.yml": "e189c4bb0a89cfc72212dd0f1b79802d8cb677b50db8f2f6ef6698eae3f4ad70",
+    ".github/workflows/ci.yml": "417e4760ee10f09a00336d82710be592eb79763a7745654f5be7c8e87c27458d",
+    ".github/workflows/deploy.yml": "2e9fda2a2668c1a3e0c14911a89cc09350e3d7cc1056f47c1862576b424e0857",
+    ".gitignore": "4d5940f4913e6292f39b9862027af866f059ca3ff7ac6498a4f26be5a36bf1c8",
+    "_data/book.js": "be562e4d67716162dccedaef89271b69869f3b8403f759cc3ebd3eb09f1f4349",
+    "_data/build.js": "1fcc121f8ca489d82ea48f6394b040be0a56b2ac7a66d884324638a98e438e5c",
+    "_includes/head.njk": "274dddb256ddfeba70041fd823b80be019e1d21ace912f80b00ff3046824e6c3",
+    "_includes/layouts/default.njk": "2ea5fe6cad03b685d93212e9cd197b6af636c9d0a3f3f79e4e099e8aaffc9145",
+    "_includes/layouts/page.njk": "be2a14286a6db55b09c7e5f0b1c1044300c11c8791e2589ac6d0184c05deb2f5",
+    "_includes/layouts/print.njk": "356e84dd421b366659cb4d0edf18f8164162dead935bb6f00e09da655a1300ae",
+    "chapter-print.njk": "1fa0a27c8b975bcca4a736b5570cc0adc5f4d1bb390929a6c93a5da8c19a94dc",
+    "lib/domutils-compat/index.js": "3b33e36c2d33ae92ab6dd81bf2916a97f92e048d56d676b0c6ce9bcbd1103dee",
+    "lib/domutils-compat/package.json": "fbc8220424e877b1b6461501cb71ff8220e20650ebc78ce9233ef3f06ec48852",
+    "lib/model/slugs.js": "9f605c63666b7d72348ac6c25bb7ca66c9fcb0a4b894ccc99afb8d61e1d2cbf8",
+    "lib/render/tabular.js": "bcfeaee99670803f40dc8500bf619f645f71b315686807cf4629f40de0e3cc54",
+    "manifest.njk": "0e3e0ce83a9abffeede24ed5dbf295737e49d86f3a0fb90c54a502846cdffe4b",
+    "offline.njk": "364f015df13398019889bee61b8ad37b55d2772522abf2c5d37511e62fcf59c8",
+    "pages.njk": "79d7c1be8b5e89d315baf234360ad5f2ecf9b8cf3aa2a112f7c8aba4d1ae4a0c",
+    "scripts/convert-figures.js": "9ed8a20b807c4145468e3d13cc01e1f58f133982d8252c0552b8d77fda99f504",
+    "scripts/verify-site.mjs": "4caf9d5f144560d4cc590350470871b556cc8608e1c2ec6988f0ddd53a0be69c",
+    "summary-json.njk": "927b56ab2145ea1b3b65eafefd05b2c13c79f085635b767f02459e065eefc2b9",
+    "sw.njk": "989bf72a2d27b9e4c1bf4d9bf90eab8becb56115f14f3192023f83de27e95788"
   },
   "packageManager": "npm@11.20.0",
   "packages": {
     "@11ty/eleventy": "4.0.0-alpha.13",
-    "@quadriviumpress/eleventy-reader": "1.1.0",
-    "@quadriviumpress/eleventy-tools": "1.1.0"
+    "@quadriviumpress/eleventy-reader": "1.2.0",
+    "@quadriviumpress/eleventy-tools": "1.2.0"
   },
   "scripts": {
     "book:assets": "npm run update:vendor --if-present",
@@ -22,10 +43,12 @@
     "book:build": "npm run book:assets && npm run build",
     "book:check": "npm run book:audit && npm run book:build && npm run book:verify",
     "book:clean": "node .bindery/clean.mjs",
-    "book:pdf": "node node_modules/@quadriviumpress/eleventy-tools/pdf.js differentialEquations",
-    "book:release": "npm run book:check && npm run book:pdf && npm run book:check && node node_modules/@quadriviumpress/eleventy-tools/pdf.js differentialEquations --verify",
+    "book:pdf": "node node_modules/@quadriviumpress/eleventy-tools/pdf.js",
+    "book:release": "npm run book:check && npm run book:pdf && npm run book:check && node node_modules/@quadriviumpress/eleventy-tools/pdf.js --verify",
     "book:serve": "npm run book:assets && npm run serve",
     "book:verify": "npm run verify && node scripts/verify-site.mjs",
+    "generate:pdf": "node node_modules/@quadriviumpress/eleventy-tools/print.js",
+    "postbuild": "node node_modules/@quadriviumpress/eleventy-tools/search.js",
     "update:mathjax": "node node_modules/@quadriviumpress/eleventy-tools/vendor.js tex",
     "update:minisearch": "node node_modules/@quadriviumpress/eleventy-tools/vendor.js minisearch"
   }

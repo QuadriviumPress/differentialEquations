@@ -4,7 +4,7 @@ Eleventy build of *Elementary Differential Equations with Boundary Value
 Problems* by William F. Trench (Free Edition 1.01, December 2013), rendering the
 original LaTeX source to a searchable, offline-capable web textbook.
 
-- **Live site:** https://quadriviumpress.github.io/differentialEquations/
+- **Live site:** https://quadriviumpress.com/differentialEquations/
 - **Author's edition of record:** https://digitalcommons.trinity.edu/mono/9/
 - **License:** [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)
 
