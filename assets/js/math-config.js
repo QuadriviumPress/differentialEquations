@@ -1,4 +1,5 @@
 MathJax = {
+  loader: { paths: { fonts: new URL('mathjax/fonts', document.currentScript.src).href } },
   options: {
     // Skip processing elements with this class (for lazy loading)
     ignoreHtmlClass: 'mathjax-skip',
