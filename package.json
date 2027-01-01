@@ -15,7 +15,7 @@
     "serve": "eleventy --serve --port=4000",
     "verify": "node scripts/verify-build.js",
     "clean": "rm -rf _site",
-    "update:vendor": "npm run update:mathjax && npm run update:minisearch",
+    "update:vendor": "eleventy-tools vendor tex && eleventy-tools vendor minisearch",
     "book:assets": "eleventy-tools assets",
     "book:build": "eleventy-tools build",
     "book:check": "eleventy-tools check",
